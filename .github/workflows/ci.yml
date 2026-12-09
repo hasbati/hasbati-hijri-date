@@ -15,8 +15,12 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-      - run: npx vsce package
+      - run: npm run package
       - uses: actions/upload-artifact@v4
         with:
-          name: vsix
-          path: "*.vsix"
+          name: vsix-marketplace
+          path: dist/marketplace/*.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix-openvsx
+          path: dist/openvsx/*.vsix
