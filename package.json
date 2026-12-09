@@ -252,9 +252,7 @@
   },
   "scripts": {
     "test": "node test/run-tests.js",
-    "package": "vsce package",
-    "publish:marketplace": "vsce publish",
-    "publish:openvsx": "ovsx publish"
+    "package": "node scripts/package.js"
   },
   "devDependencies": {
     "@vscode/vsce": "^4.1.1",
