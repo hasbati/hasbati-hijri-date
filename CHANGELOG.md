@@ -4,6 +4,7 @@
 
 - Source code is now public on GitHub: https://github.com/hasbati/hasbati-hijri-date
 - Install links for the VS Code Marketplace and Open VSX in the README
+- Separate store pages for the VS Code Marketplace and Open VSX
 
 ## [1.0.1] — 2026-12-09
 
