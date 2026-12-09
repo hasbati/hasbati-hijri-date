@@ -1,0 +1,263 @@
+{
+  "name": "hasbati-hijri-date",
+  "displayName": "Hasbati Hijri Date — التاريخ الهجري",
+  "description": "Hijri (Islamic) date in VS Code: Umm al-Qura date in the status bar, insert it in 6 formats, convert Gregorian ⇄ Hijri on selection or hover. التاريخ الهجري وتحويل التاريخ داخل المحرر.",
+  "version": "1.0.2",
+  "publisher": "hasbati",
+  "author": {
+    "name": "Hasbati.com",
+    "url": "https://hasbati.com"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0B4F3C",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "homepage": "https://hasbati.com/date-converter/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hasbati/hasbati-hijri-date.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hasbati/hasbati-hijri-date/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "hijri",
+    "hijri date",
+    "islamic calendar",
+    "umm al-qura",
+    "ummalqura",
+    "date converter",
+    "gregorian to hijri",
+    "hijri to gregorian",
+    "ramadan",
+    "arabic",
+    "calendar",
+    "date",
+    "muslim",
+    "هجري",
+    "التاريخ الهجري",
+    "أم القرى",
+    "تحويل التاريخ",
+    "ميلادي",
+    "رمضان",
+    "حاسبتي",
+    "hasbati"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "browser": "./extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "hasbatiHijri.insertMenu",
+        "title": "%command.insertMenu%",
+        "category": "Hasbati",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "hasbatiHijri.insertToday",
+        "title": "%command.insertToday%",
+        "category": "Hasbati"
+      },
+      {
+        "command": "hasbatiHijri.insertNumeric",
+        "title": "%command.insertNumeric%",
+        "category": "Hasbati"
+      },
+      {
+        "command": "hasbatiHijri.copyToday",
+        "title": "%command.copyToday%",
+        "category": "Hasbati"
+      },
+      {
+        "command": "hasbatiHijri.convertSelection",
+        "title": "%command.convertSelection%",
+        "category": "Hasbati"
+      },
+      {
+        "command": "hasbatiHijri.openWebsite",
+        "title": "%command.openWebsite%",
+        "category": "Hasbati"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "hasbatiHijri.insertMenu",
+        "key": "ctrl+alt+shift+h",
+        "mac": "cmd+alt+shift+h",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "hasbatiHijri.convertSelection",
+          "when": "editorTextFocus && !editorReadonly",
+          "group": "1_modification@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Hasbati Hijri Date",
+      "properties": {
+        "hasbatiHijri.digits": {
+          "type": "string",
+          "enum": [
+            "latin",
+            "arabic"
+          ],
+          "enumDescriptions": [
+            "%config.digits.latin%",
+            "%config.digits.arabic%"
+          ],
+          "default": "latin",
+          "description": "%config.digits%",
+          "order": 1
+        },
+        "hasbatiHijri.defaultFormat": {
+          "type": "string",
+          "enum": [
+            "hijriFull",
+            "hijriLong",
+            "hijriNumeric",
+            "hijriSlash",
+            "hijriWithGregorian",
+            "hijriEnglish"
+          ],
+          "enumDescriptions": [
+            "الثلاثاء، 28 جمادى الآخرة 1448 هـ",
+            "28 جمادى الآخرة 1448 هـ",
+            "1448-06-28",
+            "28/06/1448 هـ",
+            "الثلاثاء، 28 جمادى الآخرة 1448 هـ — الموافق 8 ديسمبر 2026 م",
+            "Tuesday, 28 Jumada II 1448 AH"
+          ],
+          "default": "hijriFull",
+          "description": "%config.defaultFormat%",
+          "order": 2
+        },
+        "hasbatiHijri.dayOffset": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 2,
+          "default": 0,
+          "markdownDescription": "%config.dayOffset%",
+          "order": 3
+        },
+        "hasbatiHijri.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.statusBar.enabled%",
+          "order": 10
+        },
+        "hasbatiHijri.statusBar.format": {
+          "type": "string",
+          "enum": [
+            "dayMonthYear",
+            "full",
+            "dayMonth",
+            "numeric"
+          ],
+          "enumDescriptions": [
+            "28 جمادى الآخرة 1448 هـ",
+            "الثلاثاء، 28 جمادى الآخرة 1448 هـ",
+            "28 جمادى الآخرة",
+            "1448-06-28"
+          ],
+          "default": "dayMonthYear",
+          "description": "%config.statusBar.format%",
+          "order": 11
+        },
+        "hasbatiHijri.statusBar.clickAction": {
+          "type": "string",
+          "enum": [
+            "menu",
+            "insert",
+            "copy"
+          ],
+          "enumDescriptions": [
+            "%config.click.menu%",
+            "%config.click.insert%",
+            "%config.click.copy%"
+          ],
+          "default": "menu",
+          "description": "%config.statusBar.clickAction%",
+          "order": 12
+        },
+        "hasbatiHijri.statusBar.ramadanCountdown": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.statusBar.ramadanCountdown%",
+          "order": 13
+        },
+        "hasbatiHijri.convert.format": {
+          "type": "string",
+          "enum": [
+            "numericWithText",
+            "numeric",
+            "text"
+          ],
+          "enumDescriptions": [
+            "1448-06-28 (الثلاثاء، 28 جمادى الآخرة 1448 هـ)",
+            "1448-06-28",
+            "الثلاثاء، 28 جمادى الآخرة 1448 هـ"
+          ],
+          "default": "numericWithText",
+          "description": "%config.convert.format%",
+          "order": 20
+        },
+        "hasbatiHijri.convert.mode": {
+          "type": "string",
+          "enum": [
+            "replace",
+            "append"
+          ],
+          "enumDescriptions": [
+            "%config.mode.replace%",
+            "%config.mode.append%"
+          ],
+          "default": "replace",
+          "description": "%config.convert.mode%",
+          "order": 21
+        },
+        "hasbatiHijri.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.hover.enabled%",
+          "order": 30
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "package": "vsce package",
+    "publish:marketplace": "vsce publish",
+    "publish:openvsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.4.0"
+  }
+}
